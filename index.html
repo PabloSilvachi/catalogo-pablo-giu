@@ -121,9 +121,9 @@
     background:transparent;font-weight:700;text-decoration:none;cursor:pointer;
   }
   /* Letra aberta dentro do próprio catálogo, sem sair da página. */
-  .lyric-sheet{max-height:88dvh;display:flex;flex-direction:column}
+  .lyric-sheet{max-height:calc(100dvh - .75rem);display:flex;flex-direction:column}
   .lyric-body{
-    margin-top:1rem;overflow-y:auto;min-height:8rem;
+    margin-top:1rem;overflow-y:auto;min-height:0;
     border-radius:.875rem;border:1px solid var(--border);
     background:rgba(4,16,46,.7);padding:1rem;
     font-size:1.0625rem;line-height:1.65;white-space:pre-wrap;
@@ -142,39 +142,57 @@
   }
   .empty{padding:2.5rem 1rem;text-align:center;color:var(--dim);font-size:1.125rem}
 
-  /* Barra colada no rodapé, sem nenhuma faixa vazia embaixo.
-     O selo "Powered by Netlify" que o Netlify injeta no canto
-     inferior direito mede 40px de altura e fica a 18px da base,
-     ou seja, o centro dele está a 38px da base. Pra nivelar:
-     barra com 76px de altura (o dobro de 38) e botões com os
-     mesmos 40px do selo, centrados na barra — assim Início,
-     Catálogo e o selo ficam na mesma linha, com o mesmo topo,
-     a mesma base e o centro a 38px do rodapé. Só os dois
-     botões, à esquerda; o canto direito é reservado pro selo,
-     sem encostar. Em tela larga a barra ocupa a largura toda,
-     com os botões alinhados ao conteúdo do catálogo. */
+  /* Barra de baixo igual à foto do Pablo (2026-12-28), a mesma
+     do catálogo público do repertório: caixa arredondada com
+     borda dourada e as quatro abas do mesmo tamanho — Início,
+     Catálogo, Meus pedidos e Histórico. Sem faixa reservada:
+     no GitHub não tem selo de empresa cobrindo o rodapé. */
   nav{
-    position:relative;left:50%;transform:translateX(-50%);
-    width:100vw;flex-shrink:0;display:flex;align-items:center;
-    /* +1px da borda de cima; o respiro de baixo só existe onde
-       há barra do aparelho por cima (no Netlify é zero, e o
-       centro dos botões fica a exatos 38px da base). */
-    height:calc(4.75rem + 1px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-    border-top:1px solid rgba(42,74,143,.6);
-    background:rgba(2,10,32,.96);
-    padding:0 max(.5rem,calc((100vw - 64rem)/2 + .5rem))
-      max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    flex-shrink:0;width:100%;max-width:64rem;margin:0 auto;
+    padding:.25rem .75rem calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + .5rem);
   }
-  .nav-inner{display:flex;gap:.25rem;width:min(11rem,calc(100% - 13rem))}
+  .nav-inner{
+    display:flex;gap:.25rem;padding:.375rem;
+    border-radius:1.5rem;border:1px solid rgba(232,182,76,.35);
+    background:#050f2e;
+  }
   .nav-btn{
-    position:relative;flex:1 1 0;min-width:0;height:2.5rem;min-height:2.5rem;border-radius:.875rem;
+    position:relative;flex:1 1 0;min-width:0;min-height:3.5rem;border-radius:1rem;
     border:1px solid transparent;background:transparent;color:var(--dim);
-    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;
-    font-size:.6875rem;font-weight:700;line-height:1.15;padding:0 .0625rem;
-    white-space:nowrap;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.125rem;
+    font-size:.8125rem;font-weight:700;line-height:1.15;padding:.25rem .125rem;
+    text-align:center;
   }
-  .nav-btn svg{width:1.125rem;height:1.125rem}
+  .nav-btn svg{width:1.5rem;height:1.5rem;flex-shrink:0}
   .nav-btn.active{border-color:rgba(232,182,76,.7);background:rgba(232,182,76,.1);color:var(--accent)}
+  .nav-btn.active::after{
+    content:"";position:absolute;left:50%;bottom:.1875rem;transform:translateX(-50%);
+    width:.3125rem;height:.3125rem;border-radius:999px;background:var(--accent);
+  }
+  .nav-badge{
+    position:absolute;right:.5rem;top:.375rem;min-width:1.25rem;height:1.25rem;
+    display:flex;align-items:center;justify-content:center;padding:0 .25rem;
+    border-radius:999px;background:var(--accent);color:var(--on-accent);
+    font-size:.75rem;font-weight:900;line-height:1;
+  }
+  .nav-badge[hidden]{display:none}
+
+  /* Meus pedidos e Histórico: mesma cara das listas do
+     catálogo público do repertório. */
+  .panel{
+    flex:1;min-height:0;overflow-y:auto;width:100%;max-width:64rem;margin:0 auto;
+    padding:.25rem 1rem 1rem;scrollbar-width:none;
+  }
+  .panel::-webkit-scrollbar{display:none}
+  .panel h2{margin:0;font-size:1.75rem;font-weight:500;line-height:1.2}
+  .panel .empty{padding:1rem 0;text-align:left;font-size:1.125rem}
+  .entry-card{
+    margin-top:.625rem;border-radius:1rem;border:1px solid rgba(232,182,76,.3);
+    background:#071a45;padding:.75rem 1rem;
+  }
+  .entry-card .title{margin:0;font-size:1.125rem;font-weight:700;line-height:1.3}
+  .entry-card .meta{margin:.125rem 0 0;font-size:1rem;color:var(--dim)}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 
   .overlay{
     position:fixed;inset:0;z-index:40;background:rgba(2,10,32,.78);
@@ -185,7 +203,8 @@
     width:100%;max-width:36rem;background:var(--surface);
     border:1px solid var(--border);border-bottom:0;
     border-radius:1.5rem 1.5rem 0 0;
-    padding:1.25rem 1.25rem calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + .75rem);
+    max-height:calc(100dvh - .75rem);overflow-y:auto;
+    padding:1.25rem 1.25rem calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 1.25rem);
   }
   .sheet .kicker{margin:0;color:var(--accent);font-size:.8125rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
   .sheet h2{margin:.375rem 0 0;font-size:1.5rem;line-height:1.25}
@@ -214,7 +233,7 @@
     background:transparent;color:var(--text);font-size:1rem;font-weight:700;
   }
   .toast{
-    position:fixed;left:50%;bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 5.5rem);
+    position:fixed;left:50%;bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 6rem);
     transform:translateX(-50%) translateY(1rem);z-index:50;max-width:92vw;
     background:var(--accent);color:var(--on-accent);font-weight:800;font-size:1rem;
     border-radius:999px;padding:.75rem 1.25rem;opacity:0;pointer-events:none;
@@ -222,18 +241,16 @@
   }
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
+  @media (max-width:400px){
+    .nav-btn{font-size:.75rem}
+  }
   @media (max-width:360px){
-    .nav-btn{font-size:.625rem}
-  }
-  @media (max-width:350px){
-    .nav-btn{font-size:.5625rem}
-    .nav-btn svg{width:1rem;height:1rem}
-  }
-  /* Tela bem estreita: o selo ocupa quase metade da barra,
-     então os botões ficam só com o ícone, iguais e centrados. */
-  @media (max-width:339px){
-    .nav-btn>span{display:none}
+    .nav-btn{font-size:.6875rem}
     .nav-btn svg{width:1.375rem;height:1.375rem}
+  }
+  @media (max-width:330px){
+    .nav-btn{font-size:.625rem}
+    .nav-btn svg{width:1.25rem;height:1.25rem}
   }
   @media (min-width:400px){
     .styles{width:7.75rem}
@@ -257,13 +274,11 @@
     .song-card .title{font-size:1.125rem}
     .song-card .meta{font-size:1rem}
     .right-head h2{font-size:1.5rem}
-    nav{
-      padding-left:max(1.5rem,calc((100vw - 64rem)/2 + 1.5rem));
-      padding-right:max(1.5rem,calc((100vw - 64rem)/2 + 1.5rem));
-    }
+    nav{padding-left:1.5rem;padding-right:1.5rem}
     .nav-btn{font-size:.875rem}
+    .panel{padding-left:1.5rem;padding-right:1.5rem}
     .overlay{align-items:center;padding:1rem}
-    .sheet{border-bottom:1px solid var(--border);border-radius:1.5rem;padding-bottom:1.25rem}
+    .sheet{border-bottom:1px solid var(--border);border-radius:1.5rem;padding-bottom:1.25rem;max-height:calc(100dvh - 2rem)}
   }
 </style>
 </head>
@@ -300,7 +315,9 @@
     </section>
   </div>
 
-  <nav aria-label="Navegação do catálogo">
+  <main class="panel" id="panel" hidden></main>
+
+  <nav aria-label="Catálogo do público">
     <div class="nav-inner">
       <button class="nav-btn" id="nav-inicio" type="button" aria-label="Início">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22v-8h6v8"/></svg>
@@ -309,6 +326,15 @@
       <button class="nav-btn active" id="nav-catalogo" type="button" aria-label="Catálogo" aria-current="page">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
         <span>Catálogo</span>
+      </button>
+      <button class="nav-btn" id="nav-meus" type="button" aria-label="Meus pedidos">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg>
+        <span>Meus pedidos</span>
+        <span class="nav-badge" id="nav-meus-badge" hidden></span>
+      </button>
+      <button class="nav-btn" id="nav-historico" type="button" aria-label="Histórico">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>
+        <span>Histórico</span>
       </button>
     </div>
   </nav>
@@ -321,8 +347,9 @@
     <p class="artist" id="sheet-artist"></p>
     <label for="sheet-name">Seu nome (se quiser)</label>
     <input type="text" id="sheet-name" placeholder="Ex.: Maria" autocomplete="name" />
+    <input class="hp" type="text" id="sheet-website" name="bot-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
     <div class="order-text" id="order-text"></div>
-    <p class="hint" id="sheet-hint">Toca em Enviar pedido que ele chega direto pra gente.</p>
+    <p class="hint" id="sheet-hint">Toca em Enviar pedido. Se não enviar, o pedido fica copiado pra tu mostrar pra gente.</p>
     <div class="sheet-actions">
       <button class="btn-send" id="btn-send" type="button">Enviar pedido</button>
       <button class="btn-close" id="btn-close" type="button">Voltar ao catálogo</button>
@@ -342,11 +369,14 @@
 </div>
 <!-- Formulário oculto pro Netlify Forms reconhecer os pedidos
      na publicação. O envio é feito pelo botão Enviar pedido. -->
-<form name="pedidos" method="POST" data-netlify="true" hidden>
+<form name="pedidos" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
   <input type="hidden" name="form-name" value="pedidos" />
   <input type="text" name="nome" />
   <input type="text" name="musica" />
   <input type="text" name="artista" />
+  <input type="text" name="estilo" />
+  <input type="text" name="mensagem" />
+  <input type="text" name="bot-field" />
 </form>
 <div class="toast" id="toast" role="status"></div>
 
@@ -415,6 +445,10 @@ var state = {
   sortByName:true, bandLimit:40, songLimit:60
 };
 var chosen = null;
+/* Meus pedidos e Histórico desta visita, no celular de quem
+   está pedindo — igual ao catálogo público do repertório. */
+var myRequests = [];
+var historyList = [];
 
 var el = {
   styleList:document.getElementById("style-list"),
@@ -426,6 +460,8 @@ var el = {
   searchWrap:document.getElementById("search-wrap"),
   catalog:document.getElementById("catalog"),
   catalogHead:document.getElementById("catalog-head"),
+  panel:document.getElementById("panel"),
+  meusBadge:document.getElementById("nav-meus-badge"),
   overlay:document.getElementById("overlay"),
   sheetTitle:document.getElementById("sheet-title"),
   sheetArtist:document.getElementById("sheet-artist"),
@@ -521,11 +557,56 @@ function render(){
   renderList();
 }
 
+function updateBadge(){
+  el.meusBadge.hidden = myRequests.length === 0;
+  el.meusBadge.textContent = myRequests.length;
+}
+function timeFmt(at){
+  return new Date(at).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});
+}
+function rememberHistory(song){
+  historyList = [{id:song.id,title:song.title,artist:song.artist,at:Date.now()}]
+    .concat(historyList.filter(function(e){ return e.id !== song.id; }))
+    .slice(0,50);
+}
+function renderPanel(){
+  if (state.view === "meus"){
+    el.panel.innerHTML = '<h2 class="font-display">Meus pedidos</h2>'
+      + (myRequests.length === 0
+        ? '<p class="empty">Tu ainda não pediu nenhuma música nesta visita. Volta ao catálogo, escolhe uma e toca em Pedir.</p>'
+        : myRequests.map(function(entry){
+            return '<div class="entry-card"><p class="title">'+esc(entry.title)+'</p>'
+              + '<p class="meta">'+esc(entry.artist || "Sem banda/artista")+' · pedido às '+timeFmt(entry.at)+'</p></div>';
+          }).join(""));
+    return;
+  }
+  el.panel.innerHTML = '<h2 class="font-display">Histórico</h2>'
+    + (historyList.length === 0
+      ? '<p class="empty">As músicas que tu abrir pra ver a letra ou pedir aparecem aqui.</p>'
+      : historyList.map(function(entry){
+          return '<div class="entry-card"><p class="title">'+esc(entry.title)+'</p>'
+            + '<p class="meta">'+esc(entry.artist || "Sem banda/artista")+'</p>'
+            + '<div class="song-actions">'
+            + '<button type="button" class="btn-ver" data-ver="'+entry.id+'" aria-label="Ver a letra de '+esc(entry.title)+'">Ver a música</button>'
+            + '<button type="button" class="btn-pedir" data-pedir="'+entry.id+'" aria-label="Pedir '+esc(entry.title)+'">+ Pedir</button>'
+            + '</div></div>';
+        }).join(""));
+}
 function setView(view){
   state.view = view;
-  el.catalog.style.display = "flex";
-  el.catalogHead.style.display = "block";
-  document.getElementById("nav-catalogo").classList.add("active");
+  var inCatalog = view === "catalogo";
+  el.catalog.style.display = inCatalog ? "flex" : "none";
+  el.catalogHead.style.display = inCatalog ? "block" : "none";
+  el.panel.hidden = inCatalog;
+  [["nav-catalogo","catalogo"],["nav-meus","meus"],["nav-historico","historico"]]
+    .forEach(function(pair){
+      var btn = document.getElementById(pair[0]);
+      var active = pair[1] === view;
+      btn.classList.toggle("active",active);
+      if (active) btn.setAttribute("aria-current","page");
+      else btn.removeAttribute("aria-current");
+    });
+  if (!inCatalog){ renderPanel(); el.panel.scrollTop = 0; }
 }
 
 function orderMessage(song,name){
@@ -538,10 +619,13 @@ function refreshOrderText(){
   el.orderText.textContent = orderMessage(chosen,el.sheetName.value.trim());
 }
 function openSheet(song){
+  rememberHistory(song);
   chosen = song;
   el.sheetTitle.textContent = song.title;
   el.sheetArtist.textContent = song.artist+" · "+CATS[song.cat];
-  el.sheetHint.textContent = "Toca em Enviar pedido que ele chega direto pra gente.";
+  el.sheetHint.textContent = googleReady()
+    ? "Toca em Enviar pedido que ele chega direto pra gente."
+    : "Toca em Enviar pedido. Se não enviar, o pedido fica copiado pra tu mostrar pra gente.";
   el.btnSend.disabled = false;
   el.btnSend.textContent = "Enviar pedido";
   refreshOrderText();
@@ -561,6 +645,7 @@ var lyricEls = {
   body:document.getElementById("lyric-body")
 };
 function openLyric(song){
+  rememberHistory(song);
   lyricEls.title.textContent = song.title;
   lyricEls.artist.textContent = song.artist;
   lyricEls.body.textContent = LYRICS[song.id] || "";
@@ -598,16 +683,58 @@ function copyText(text,done){
   } else fallback();
 }
 
-/* Envio direto pelo Netlify Forms (formulário oculto "pedidos"
-   no HTML): POST urlencoded com form-name, nome, musica e
-   artista. Só se o envio falhar é que copia o pedido, como
-   reserva, pra pessoa colar e mandar ou mostrar a tela. */
+/* Envio do pedido pelo Google (decisão do Pablo, 2026-12-28:
+   só o aviso de que chegou, sem mexer no andamento da tela).
+   O receptor é o Google Forms "Pedidos Pablo & Giu" na conta
+   dele, publicado e aceitando respostas, com os campos nome,
+   musica, artista, estilo e mensagem. O pedido cai direto no
+   Google; a notificação de resposta nova é o aviso de
+   recebimento dele. Só se o envio falhar é que copia o pedido,
+   como reserva, pra pessoa colar e mandar ou mostrar a tela. */
+var GOOGLE_PEDIDOS = {
+  action:"https://docs.google.com/forms/d/e/1FAIpQLSfpoTqeThr9kCx-MF6LcTHYnXxCJOjwDzeLR4TDrt2JGPhJcg/formResponse",
+  entries:{
+    nome:"entry.111852013",
+    musica:"entry.377406655",
+    artista:"entry.1604937866",
+    estilo:"entry.261932197",
+    mensagem:"entry.1683225580"
+  }
+};
+function googleReady(){
+  var e = GOOGLE_PEDIDOS.entries;
+  return !!(GOOGLE_PEDIDOS.action && e.nome && e.musica &&
+            e.artista && e.estilo && e.mensagem);
+}
 function sendRequest(song,name){
+  var website = document.getElementById("sheet-website").value;
+  if (googleReady()){
+    /* Robô que preenche o campo escondido não manda nada. */
+    if (website) return Promise.resolve();
+    var fields = {};
+    fields[GOOGLE_PEDIDOS.entries.nome] = name || "";
+    fields[GOOGLE_PEDIDOS.entries.musica] = song.title;
+    fields[GOOGLE_PEDIDOS.entries.artista] = song.artist;
+    fields[GOOGLE_PEDIDOS.entries.estilo] = CATS[song.cat];
+    fields[GOOGLE_PEDIDOS.entries.mensagem] = orderMessage(song,name);
+    /* O Google não deixa a página ler a resposta do envio
+       (no-cors); se a rede não falhar, o pedido foi. */
+    return fetch(GOOGLE_PEDIDOS.action,{
+      method:"POST",
+      mode:"no-cors",
+      keepalive:true,
+      headers:{"Content-Type":"application/x-www-form-urlencoded"},
+      body:new URLSearchParams(fields).toString()
+    });
+  }
   var body = new URLSearchParams({
     "form-name":"pedidos",
     nome:name || "",
     musica:song.title,
-    artista:song.artist
+    artista:song.artist,
+    estilo:CATS[song.cat],
+    mensagem:orderMessage(song,name),
+    "bot-field":website
   }).toString();
   return fetch("/",{
     method:"POST",
@@ -647,6 +774,12 @@ el.list.addEventListener("click",function(e){
   if (e.target.id === "more-bands"){ state.bandLimit += 40; renderList(); }
   if (e.target.id === "more-songs"){ state.songLimit += 60; renderList(); }
 });
+el.panel.addEventListener("click",function(e){
+  var pedir = e.target.closest("[data-pedir]");
+  if (pedir){ openSheet(songs[Number(pedir.getAttribute("data-pedir"))]); return; }
+  var ver = e.target.closest("[data-ver]");
+  if (ver){ openLyric(songs[Number(ver.getAttribute("data-ver"))]); }
+});
 el.back.addEventListener("click",function(){
   state.artist = null;
   el.list.scrollTop = 0;
@@ -683,6 +816,8 @@ document.getElementById("nav-inicio").addEventListener("click",function(){
   render();
 });
 document.getElementById("nav-catalogo").addEventListener("click",function(){ setView("catalogo"); });
+document.getElementById("nav-meus").addEventListener("click",function(){ setView("meus"); });
+document.getElementById("nav-historico").addEventListener("click",function(){ setView("historico"); });
 
 el.sheetName.addEventListener("input",refreshOrderText);
 document.getElementById("btn-close").addEventListener("click",closeSheet);
@@ -699,7 +834,11 @@ el.btnSend.addEventListener("click",function(){
   el.btnSend.disabled = true;
   el.btnSend.textContent = "Enviando...";
   sendRequest(song,name).then(function(){
+    myRequests.unshift({title:song.title,artist:song.artist,at:Date.now()});
+    myRequests = myRequests.slice(0,50);
+    updateBadge();
     closeSheet();
+    if (state.view === "meus") renderPanel();
     toast("Pedido enviado!");
   }).catch(function(){
     /* Reserva: se o envio falhar, copia o pedido pra pessoa
