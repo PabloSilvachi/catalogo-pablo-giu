@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- catalogo-letra-ajustavel-v23 -->
+<!-- catalogo-letra-menor-v24 -->
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8" />
@@ -40,7 +40,7 @@
   header{flex-shrink:0;padding:calc(env(safe-area-inset-top,0px) + .75rem) 1rem .5rem}
   .brand{display:flex;align-items:center;gap:.625rem}
   .brand img{width:2.75rem;height:2.75rem;border-radius:999px;flex-shrink:0}
-  .brand p{margin:0;font-size:1.5rem;font-style:italic;line-height:1.15;flex:1;min-width:0;white-space:nowrap}
+  .brand p{margin:0;font-size:1.5rem;font-style:italic;line-height:1.15;flex:1;min-width:0;white-space:nowrap;overflow:hidden}
   .brand .amp{color:var(--accent)}
   /* Tamanho da letra no próprio catálogo (pedido do Pablo,
      2026-12-28): A− diminui, A+ aumenta e tocar na porcentagem
@@ -51,21 +51,22 @@
      do aparelho. Abre sempre no padrão; o ajuste vale pra
      visita daquela pessoa. */
   .font-size{
-    flex-shrink:0;display:flex;align-items:stretch;overflow:hidden;
+    flex-shrink:0;display:flex;align-items:stretch;overflow:hidden;align-self:center;
+    margin-left:min(12px,3vw);
     border:1px solid rgba(232,182,76,.55);border-radius:999px;
     background:rgba(5,15,46,.85);
   }
   .font-size button{
-    min-width:40px;min-height:40px;border:0;background:transparent;
-    color:var(--accent);font-weight:800;line-height:1;padding:0 4px;
+    min-width:min(32px,8.5vw);min-height:min(32px,8.5vw);border:0;background:transparent;
+    color:var(--accent);font-weight:800;line-height:1;padding:0 2px;
     display:flex;align-items:center;justify-content:center;
   }
   .font-size button:active{background:rgba(232,182,76,.18)}
   .font-size button:disabled{opacity:.35;cursor:default}
-  .font-size .font-down{font-size:14px}
-  .font-size .font-up{font-size:19px}
+  .font-size .font-down{font-size:min(12px,3.4vw)}
+  .font-size .font-up{font-size:min(16px,4.4vw)}
   .font-size .font-reset{
-    min-width:52px;font-size:13px;color:var(--text);
+    min-width:min(42px,11.5vw);font-size:min(11px,3.1vw);color:var(--text);
     border-left:1px solid rgba(232,182,76,.35);
     border-right:1px solid rgba(232,182,76,.35);
   }
