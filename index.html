@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- catalogo-padrao-celular-v22 -->
+<!-- catalogo-letra-ajustavel-v23 -->
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8" />
@@ -40,8 +40,48 @@
   header{flex-shrink:0;padding:calc(env(safe-area-inset-top,0px) + .75rem) 1rem .5rem}
   .brand{display:flex;align-items:center;gap:.625rem}
   .brand img{width:2.75rem;height:2.75rem;border-radius:999px;flex-shrink:0}
-  .brand p{margin:0;font-size:1.5rem;font-style:italic;line-height:1.15}
+  .brand p{margin:0;font-size:1.5rem;font-style:italic;line-height:1.15;flex:1;min-width:0;white-space:nowrap}
   .brand .amp{color:var(--accent)}
+  /* Tamanho da letra no próprio catálogo (pedido do Pablo,
+     2026-12-28): A− diminui, A+ aumenta e tocar na porcentagem
+     volta ao padrão de 100%. O controle fica em px, sempre do
+     mesmo tamanho e fácil de tocar, mesmo com a letra bem
+     pequena ou bem grande — quem está gigante no celular acha
+     o botão e resolve na hora, sem mexer nas configurações
+     do aparelho. Abre sempre no padrão; o ajuste vale pra
+     visita daquela pessoa. */
+  .font-size{
+    flex-shrink:0;display:flex;align-items:stretch;overflow:hidden;
+    border:1px solid rgba(232,182,76,.55);border-radius:999px;
+    background:rgba(5,15,46,.85);
+  }
+  .font-size button{
+    min-width:40px;min-height:40px;border:0;background:transparent;
+    color:var(--accent);font-weight:800;line-height:1;padding:0 4px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .font-size button:active{background:rgba(232,182,76,.18)}
+  .font-size button:disabled{opacity:.35;cursor:default}
+  .font-size .font-down{font-size:14px}
+  .font-size .font-up{font-size:19px}
+  .font-size .font-reset{
+    min-width:52px;font-size:13px;color:var(--text);
+    border-left:1px solid rgba(232,182,76,.35);
+    border-right:1px solid rgba(232,182,76,.35);
+  }
+  /* Letra grande não pode cortar botão nem nome: a coluna de
+     estilos encolhe um pouco e os textos dos botões acompanham
+     a largura da tela. Letra pequena mantém alvo de toque. */
+  html[data-font-scale="120"] .styles,html[data-font-scale="130"] .styles{width:min(6.25rem,27vw)}
+  html[data-font-scale="120"] .btn-pedir,html[data-font-scale="120"] .btn-ver,
+  html[data-font-scale="130"] .btn-pedir,html[data-font-scale="130"] .btn-ver{font-size:min(.8438rem,3.5vw)}
+  html[data-font-scale="120"] .nav-btn,html[data-font-scale="130"] .nav-btn{font-size:min(.7188rem,3.2vw)}
+  html[data-font-scale="120"] .search input,html[data-font-scale="130"] .search input{font-size:min(1.125rem,4.4vw)}
+  html[data-font-scale="120"] .band-info .name,html[data-font-scale="130"] .band-info .name,
+  html[data-font-scale="120"] .song-card .title,html[data-font-scale="130"] .song-card .title{overflow-wrap:break-word}
+  html[data-font-scale="70"] .btn-pedir,html[data-font-scale="70"] .btn-ver,
+  html[data-font-scale="80"] .btn-pedir,html[data-font-scale="80"] .btn-ver{min-height:36px;height:36px}
+  html[data-font-scale="70"] .nav-btn,html[data-font-scale="80"] .nav-btn{min-height:44px}
   h1{margin:.5rem 0 0;font-size:2.125rem;font-weight:500;line-height:1.15}
   h1 .gold{color:var(--accent);font-style:italic;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
   .subtitle{margin:.25rem 0 0;font-size:1rem;color:var(--dim)}
@@ -356,6 +396,7 @@
      pra página abrir sempre no mesmo tamanho. */
   (function(){
     var ratio=1;
+    var userScale=1;
     try{
       var font='100px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif';
       var probe=document.createElement('span');
@@ -374,9 +415,16 @@
     }catch(e){}
     function apply(){
       var base=Math.min(16,window.innerWidth/22.5);
-      var root=Math.max(7,Math.min(20,base/ratio));
+      var root=Math.max(6.5,Math.min(22,base*userScale/ratio));
       document.documentElement.style.fontSize=root+'px';
+      document.documentElement.setAttribute('data-font-scale',String(Math.round(userScale*100)));
     }
+    /* Botão A− / A+ do topo: muda só o tamanho escolhido pela
+       pessoa, por cima da compensação do aparelho. */
+    window.setCatalogFontScale=function(scale){
+      userScale=scale;
+      apply();
+    };
     apply();
     window.addEventListener('resize',apply);
     window.addEventListener('orientationchange',apply);
@@ -389,6 +437,11 @@
     <div class="brand">
       <img src="data:image/webp;base64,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" alt="" />
       <p class="font-display">Pablo <span class="amp">&amp;</span> Giu</p>
+      <div class="font-size" role="group" aria-label="Tamanho da letra">
+        <button class="font-down" id="font-down" type="button" aria-label="Diminuir a letra" title="Diminuir a letra">A&minus;</button>
+        <button class="font-reset" id="font-reset" type="button" aria-label="Voltar ao tamanho padrão da letra" title="Tamanho padrão"><span id="font-value" aria-live="polite">100%</span></button>
+        <button class="font-up" id="font-up" type="button" aria-label="Aumentar a letra" title="Aumentar a letra">A+</button>
+      </div>
     </div>
     <div id="catalog-head">
       <h1 class="font-display">Peça sua <span class="gold">música</span></h1>
@@ -919,6 +972,33 @@ document.getElementById("nav-inicio").addEventListener("click",function(){
 document.getElementById("nav-catalogo").addEventListener("click",function(){ setView("catalogo"); });
 document.getElementById("nav-meus").addEventListener("click",function(){ setView("meus"); });
 document.getElementById("nav-historico").addEventListener("click",function(){ setView("historico"); });
+
+/* Tamanho da letra: 70% até 130%, de 10 em 10, abrindo sempre
+   no padrão de 100%. A−/A+ ajustam na hora e tocar na
+   porcentagem volta ao padrão. */
+var FONT_STEPS = [0.7,0.8,0.9,1,1.1,1.2,1.3];
+var fontStep = 3;
+var fontDownBtn = document.getElementById("font-down");
+var fontUpBtn = document.getElementById("font-up");
+var fontValue = document.getElementById("font-value");
+function applyFontStep(){
+  var scale = FONT_STEPS[fontStep];
+  if (window.setCatalogFontScale) window.setCatalogFontScale(scale);
+  fontValue.textContent = Math.round(scale*100) + "%";
+  fontDownBtn.disabled = fontStep === 0;
+  fontUpBtn.disabled = fontStep === FONT_STEPS.length - 1;
+}
+fontDownBtn.addEventListener("click",function(){
+  if (fontStep > 0){ fontStep--; applyFontStep(); }
+});
+fontUpBtn.addEventListener("click",function(){
+  if (fontStep < FONT_STEPS.length - 1){ fontStep++; applyFontStep(); }
+});
+document.getElementById("font-reset").addEventListener("click",function(){
+  fontStep = 3;
+  applyFontStep();
+});
+applyFontStep();
 
 el.sheetName.addEventListener("input",refreshOrderText);
 document.getElementById("btn-close").addEventListener("click",closeSheet);
