@@ -280,6 +280,77 @@
     .overlay{align-items:center;padding:1rem}
     .sheet{border-bottom:1px solid var(--border);border-radius:1.5rem;padding-bottom:1.25rem;max-height:calc(100dvh - 2rem)}
   }
+
+  /* Celular com fonte/tela ampliada nas configurações (foto do
+     Pablo, 2026-12-28): tudo ficava gigante, o título quebrava,
+     a busca cortava e sobrava pouca lista. Em tela estreita os
+     tamanhos vão em px/vw — acompanham a largura do aparelho e
+     não incham com a fonte grande do sistema. */
+  html{font-size:16px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  @media (max-width:520px),(max-height:480px) and (max-width:900px){
+    header{padding:calc(env(safe-area-inset-top,0px) + 10px) 14px 6px}
+    .brand{gap:9px}
+    .brand img{width:36px;height:36px}
+    .brand p{font-size:min(21px,6vw)}
+    h1{margin-top:6px;font-size:min(30px,8.6vw);line-height:1.12;white-space:nowrap}
+    .subtitle{margin-top:3px;font-size:min(14.5px,4.2vw)}
+    .search{margin-top:9px}
+    .search svg{left:15px;width:19px;height:19px}
+    .search input{min-height:48px;font-size:16px;padding:10px 42px 10px 42px}
+    .search .clear{width:36px;height:36px;font-size:19px}
+    .catalog{gap:8px;padding:2px 8px 8px}
+    .styles{width:min(112px,29vw)}
+    .styles h2{margin-bottom:7px;font-size:17px}
+    .style-btn{min-height:52px;padding:7px 5px;margin-bottom:7px;border-radius:14px;gap:2px}
+    .style-btn svg{width:20px;height:20px}
+    .style-btn .name{font-size:min(12.5px,3.7vw);overflow-wrap:break-word}
+    .style-btn .count{font-size:13px}
+    .right-head{gap:5px 7px;padding-bottom:7px}
+    .right-head h2{font-size:min(20px,5.7vw);min-width:0}
+    .back-btn,.sort-btn{min-height:36px;padding:0 11px;font-size:13px}
+    .back-btn{font-size:14px}
+    .cards{gap:8px}
+    .band-card{gap:8px;padding:8px;border-radius:14px}
+    .band-tile{width:38px;height:38px;border-radius:10px}
+    .band-tile svg{width:20px;height:20px}
+    .band-info .name{font-size:14.5px;overflow-wrap:break-word}
+    .band-info .count{font-size:12.5px}
+    .song-card{padding:11px;border-radius:14px}
+    .song-card .title{font-size:15px}
+    .song-card .meta{font-size:13.5px}
+    .song-actions{gap:7px;margin-top:9px}
+    .btn-pedir,.btn-ver{height:42px;min-height:42px;font-size:13.5px}
+    .more-btn{min-height:44px;font-size:16px}
+    .empty{font-size:16px;padding:32px 12px}
+    nav{padding:4px 10px calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 8px)}
+    .nav-inner{gap:3px;padding:5px;border-radius:20px}
+    .nav-btn{min-height:54px;border-radius:14px;font-size:11.5px;gap:2px;padding:4px 2px}
+    .nav-btn svg{width:21px;height:21px}
+    .panel{padding:4px 14px 14px}
+    .panel h2{font-size:24px}
+    .panel .empty{font-size:16px}
+    .entry-card{padding:11px 13px;border-radius:14px}
+    .entry-card .title{font-size:16px}
+    .entry-card .meta{font-size:14px}
+    .sheet{padding:18px 18px calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 18px);border-radius:20px 20px 0 0}
+    .sheet h2{font-size:22px}
+    .sheet .artist{font-size:15px}
+    .sheet label{font-size:14px}
+    .sheet input[type="text"]{min-height:46px;font-size:16px}
+    .order-text{font-size:15px;padding:12px}
+    .sheet .hint{font-size:14px}
+    .lyric-body{font-size:16px;padding:14px}
+    .btn-send{min-height:48px;font-size:16px}
+    .btn-close,.btn-cifra{min-height:44px;font-size:15px}
+    .toast{font-size:15px;padding:11px 18px}
+  }
+  @media (max-width:340px){
+    .nav-btn{font-size:10.5px}
+    .nav-btn svg{width:19px;height:19px}
+    .style-btn .name{font-size:11.5px}
+    .band-info .name{font-size:13.5px}
+    .btn-pedir,.btn-ver{font-size:12.5px}
+  }
 </style>
 </head>
 <body>
